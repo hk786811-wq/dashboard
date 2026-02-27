@@ -1,427 +1,438 @@
 <!DOCTYPE html><html lang="en"><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HAMZI-KING - TikTok Downloader</title>
-    <script src="https://unpkg.com/feather-icons"></script>
-    <style>
-        /* CORE THEME VARIABLES */
-        :root {
-            --bg-dark: #0f0f12;
-            --card-dark: #1f1f1f;
-            --text-main: #ffffff;
-            --text-muted: #a0a0a0;
-            --accent-gradient: linear-gradient(90deg, #8E2DE2, #4A00E0);
-            --border-radius: 12px;
-        }
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="VgdJOwY2UPeKBV4EoJF4CvhFnRgukLdQtisKJTOQG5Q">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAMZI-SITE - All Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="js/feather.min.js"></script>
+  
+  <style>
+    /* --- Basic Setup --- */
+    * { 
+      box-sizing: border-box; 
+    }
+    
+    body {
+      margin: 0;
+      font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f0f12; /* Dark background */
+      color: #f0f0f0;
+      display: flex; /* Changed grid to flex for better layout with sidebar */
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+    /* --- Professional Purple Gradient --- */
+    :root {
+      --primary-gradient: linear-gradient(90deg, #8E2DE2, #4A00E0);
+      --primary-color: #8E2DE2;
+      --bg-dark: #0f0f12;
+      --bg-light: #1f1f1f;       /* Container background */
+      --bg-lighter: #2a2a2a;    /* Card background */
+      --border-color: #333;
+      --ripple-color: rgba(142, 45, 226, 0.4); 
+    }
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow-x: hidden;
-            position: relative;
-        }
+    /* --- ☰ MENU BUTTON (Hamburger) --- */
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
 
-        /* FLOATING BACKGROUND ANIMATION */
-        .background-animation {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: -1;
-            pointer-events: none;
-        }
+    .menu-btn:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
 
-        .floating-item {
-            position: absolute;
-            bottom: -100px;
-            animation: floatUp 15s linear infinite;
-        }
+    /* --- 📂 SIDEBAR STYLES --- */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -280px; /* Hidden by default */
+      width: 280px;
+      height: 100%;
+      background: #1a1a1e;
+      border-right: 1px solid var(--border-color);
+      box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+      z-index: 1000;
+      transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
 
-        /* Bubbles - UPDATED: White with 50% Opacity */
-        .bubble {
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 50%;
-            backdrop-filter: blur(2px);
-        }
+    .sidebar.active {
+      left: 0; /* Slide in */
+    }
 
-        /* TikTok Icons (SVG Path) */
-        .tiktok-icon-bg {
-            fill: rgba(255, 255, 255, 0.3);
-            width: 40px;
-            height: 40px;
-        }
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-color);
+    }
 
-        @keyframes floatUp {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.5; } /* Visible start */
-            90% { opacity: 0.5; }
-            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
-        }
+    .sidebar-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-        /* MAIN CONTAINER */
-        .container {
-            width: 90%;
-            max-width: 500px;
-            background-color: var(--card-dark);
-            border-radius: var(--border-radius);
-            padding: 2rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border-top: 4px solid #8E2DE2;
-            position: relative;
-            z-index: 10;
-        }
+    .close-btn {
+      background: none;
+      border: none;
+      color: #aaa;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .close-btn:hover { color: white; transform: rotate(90deg); }
 
-        /* GEMINI STYLE ANIMATED TITLE */
-        .main-title {
-            text-align: center;
-            font-size: 2rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570, #4285f4);
-            background-size: 200% auto;
-            color: transparent;
-            -webkit-background-clip: text;
-            background-clip: text;
-            animation: geminiGradient 4s linear infinite;
-        }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: #e0e0e0;
+      text-decoration: none;
+      padding: 15px;
+      border-radius: 8px;
+      transition: 0.3s;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
 
-        @keyframes geminiGradient {
-            to { background-position: 200% center; }
-        }
+    .sidebar-link:hover {
+      background: rgba(142, 45, 226, 0.1);
+      color: var(--primary-color);
+      transform: translateX(5px);
+    }
 
-        /* INPUT AREA */
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
+    .sidebar-link i {
+      width: 20px;
+      height: 20px;
+    }
 
-        input {
-            width: 100%;
-            padding: 1rem;
-            background-color: #2a2a2a;
-            border: 1px solid #333;
-            border-radius: var(--border-radius);
-            color: #fff;
-            font-size: 1rem;
-            outline: none;
-            transition: 0.3s;
-        }
+    /* Overlay (Black tint when menu opens) */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 900;
+      display: none;
+      backdrop-filter: blur(2px);
+    }
+    .overlay.active { display: block; }
 
-        input:focus {
-            border-color: #8E2DE2;
-            box-shadow: 0 0 10px rgba(142, 45, 226, 0.2);
-        }
+    /* --- Main App Container --- */
+    .container {
+      width: 100%;
+      max-width: 600px; 
+      background: var(--bg-light);
+      border-radius: 12px;
+      padding: 30px 35px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    h1 { 
+      font-size: 2.25rem; 
+      margin: 0 0 10px 0;
+      font-weight: 700;
+      text-align: center;
+      background: linear-gradient(
+          90deg, 
+          #4f46e5, /* Indigo */
+          #a855f7, /* Purple */
+          #ec4899, /* Pink */
+          #f59e0b, /* Orange */
+          #4f46e5  /* Loop back */
+      );
+      background-size: 400% 400%;
+      animation: gradient-flow 8s ease infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    @keyframes gradient-flow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .subtitle {
+      text-align: center;
+      font-size: 1rem;
+      color: #aaa;
+      margin-top: 0;
+      margin-bottom: 30px;
+    }
 
-        .btn-primary {
-            background: var(--accent-gradient);
-            color: white;
-            border: none;
-            padding: 1rem;
-            border-radius: var(--border-radius);
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            transition: transform 0.2s;
-        }
+    /* --- Links Container (Grid) --- */
+    .links-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr; 
+      gap: 15px; /* Cards ke beech space */
+    }
+    
+    /* --- Styled Link Buttons (Cards) --- */
+    .link-button {
+      display: flex; 
+      flex-direction: column; 
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      
+      background: var(--bg-lighter);
+      border: 1px solid var(--border-color);
+      color: white;
+      padding: 20px 15px;
+      min-height: 130px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      width: 100%;
+      text-decoration: none;
+      text-align: center;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+      
+      position: relative; /* Badge positioning ke liye zaroori hai */
+      overflow: visible;  /* Badge bahar cut na ho jaye */
+    }
 
-        .btn-primary:active {
-            transform: scale(0.98);
-        }
+    .link-button:hover { 
+      transform: translateY(-3px);
+      border-color: var(--primary-color); 
+      box-shadow: 0 4px 15px rgba(142, 45, 226, 0.3); 
+    }
+    
+    /* Icon style */
+    .link-button i, .link-button svg {
+      width: 32px; 
+      height: 32px;
+      stroke-width: 2;
+      z-index: 2; 
+    }
+    .link-button span {
+      z-index: 2; 
+    }
 
-        /* RESULT CARD STYLING */
-        #resultArea {
-            margin-top: 2rem;
-            display: none;
-            border-top: 1px solid #333;
-            padding-top: 1.5rem;
-        }
+    /* --- ✨ NEW BADGE STYLE ✨ --- */
+    .badge-new {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: linear-gradient(45deg, #ff0055, #ff5500);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(255, 0, 85, 0.5);
+      animation: pulse-badge 2s infinite;
+      z-index: 10;
+      letter-spacing: 0.5px;
+    }
 
-        /* Profile Section */
-        .profile-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 15px;
-            background: #2a2a2a;
-            padding: 10px;
-            border-radius: 10px;
-        }
+    @keyframes pulse-badge {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 0, 85, 0.7); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(255, 0, 85, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 0, 85, 0); }
+    }
 
-        .avatar-img {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: 2px solid #8E2DE2;
-            object-fit: cover;
-        }
+    /* --- Ripple Effect --- */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background-color: var(--ripple-color);
+      transform: scale(0);
+      animation: ripple-effect 0.6s linear;
+      z-index: 1; 
+    }
 
-        .profile-info h3 {
-            font-size: 1rem;
-            color: #fff;
-        }
-        
-        .unique-id {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
+    @keyframes ripple-effect {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
 
-        /* Video Stats Grid */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .stat-box {
-            background: #252525;
-            padding: 8px;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .stat-box span {
-            color: #fff;
-            font-weight: bold;
-            font-size: 1rem;
-            margin-top: 4px;
-        }
-
-        /* Video Info */
-        .video-content {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 1.5rem;
-        }
-
-        .video-thumb {
-            width: 100px;
-            height: 140px; /* Portrait ratio for TikTok */
-            border-radius: 10px;
-            object-fit: cover;
-            background-color: #333;
-        }
-
-        .video-desc {
-            font-size: 0.9rem;
-            color: #ddd;
-            flex: 1;
-            max-height: 140px;
-            overflow-y: auto;
-        }
-
-        /* Buttons */
-        .download-options {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .btn-download {
-            background-color: #2a2a2a;
-            color: #fff;
-            text-decoration: none;
-            padding: 12px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            transition: 0.3s;
-            font-size: 0.9rem;
-            border: 1px solid transparent;
-        }
-
-        .btn-download:hover {
-            background-color: #333;
-            border-color: #8E2DE2;
-        }
-
-        .loader {
-            display: none;
-            text-align: center;
-            margin-top: 1rem;
-            color: #8E2DE2;
-        }
-
-    </style>
+    /* Mobile Responsive tweak */
+    @media (max-width: 480px) {
+      .links-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .link-button {
+        min-height: 110px;
+        font-size: 0.9rem;
+      }
+    }
+    
+  </style>
 </head>
 <body>
+  
+  <button class="menu-btn" onclick="toggleSidebar()">
+    <i data-feather="menu"></i>
+  </button>
 
-    <div class="background-animation" id="bgAnimation">
-        </div>
-
-    <div class="container">
-        <h1 class="main-title">HAMZI-KING</h1>
-        
-        <div class="input-group">
-            <input type="text" id="urlInput" placeholder="Paste TikTok URL here...">
-            <button class="btn-primary" onclick="fetchVideo()">
-                <i data-feather="search"></i> Get Video
-            </button>
-        </div>
-
-        <div class="loader" id="loader">
-            <i data-feather="loader" class="spin"></i> Processing...
-        </div>
-
-        <div id="resultArea">
-            
-            <div class="profile-header">
-                <img src="" alt="Avatar" id="avatar" class="avatar-img">
-                <div class="profile-info">
-                    <h3 id="authorName">User Name</h3>
-                    <p class="unique-id"><i data-feather="at-sign" style="width:14px;"></i> <span id="uniqueId">username</span></p>
-                </div>
-            </div>
-
-            <div class="stats-grid">
-                <div class="stat-box">
-                    Views
-                    <span id="viewCount">0</span>
-                </div>
-                <div class="stat-box">
-                    Region
-                    <span id="region">US</span>
-                </div>
-            </div>
-
-            <div class="video-content">
-                <img src="" alt="Cover" id="thumb" class="video-thumb">
-                <p id="videoDesc" class="video-desc">Video description will appear here...</p>
-            </div>
-
-            <div class="download-options">
-                <a href="#" id="dlNoWm" class="btn-download" target="_blank">
-                    <i data-feather="download-cloud"></i> Download No Watermark
-                </a>
-                <a href="#" id="dlMusic" class="btn-download" target="_blank">
-                    <i data-feather="music"></i> Download Music (MP3)
-                </a>
-            </div>
-        </div>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>Social Menu</h2>
+      <button class="close-btn" onclick="toggleSidebar()"><i data-feather="x"></i></button>
     </div>
 
-    <script>
-        // Initialize Icons
-        feather.replace();
+    <a href="https://chat.whatsapp.com/LLA5WFgL8p76w5FvEg6UmB" class="sidebar-link" target="_blank">
+      <i data-feather="message-circle"></i> Join WhatsApp
+    </a>
 
-        // Generate Floating Background (Bubbles & TikTok Icons)
-        const bgContainer = document.getElementById('bgAnimation');
-        const tiktokSvg = `<svg class="tiktok-icon-bg" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a90.25,90.25,0,1,0,43.7,77.79V83.61h79.66L308.38,15.68h0V0H308.38A209.61,209.61,0,0,0,448,159.91Z"/></svg>`;
+    <a href="https://www.youtube.com/@hamziitheking" class="sidebar-link" target="_blank">
+      <i data-feather="youtube"></i> Subscribe YouTube
+    </a>
 
-        for(let i=0; i<15; i++) {
-            // Create Bubble
-            let bubble = document.createElement('div');
-            bubble.classList.add('floating-item', 'bubble');
-            let size = Math.random() * 50 + 10;
-            bubble.style.width = `${size}px`;
-            bubble.style.height = `${size}px`;
-            bubble.style.left = `${Math.random() * 100}%`;
-            bubble.style.animationDuration = `${Math.random() * 10 + 10}s`;
-            bubble.style.animationDelay = `${Math.random() * 5}s`;
-            bgContainer.appendChild(bubble);
+    <a href="https://t.me/chuza_404" class="sidebar-link" target="_blank">
+      <i data-feather="send"></i> Join Telegram
+    </a>
 
-            // Create TikTok Icon
-            let icon = document.createElement('div');
-            icon.classList.add('floating-item');
-            icon.innerHTML = tiktokSvg;
-            icon.style.left = `${Math.random() * 100}%`;
-            icon.style.animationDuration = `${Math.random() * 10 + 12}s`;
-            icon.style.animationDelay = `${Math.random() * 5}s`;
-            bgContainer.appendChild(icon);
-        }
+    <div style="width: 100%; height: 1px; background: #333; margin: 15px 0;"></div>
 
-        // Helper function to format large numbers (e.g., 1.2M)
-        function formatNumber(num) {
-            if (num >= 1000000) {
-                return (num / 1000000).toFixed(1) + 'M';
-            }
-            if (num >= 1000) {
-                return (num / 1000).toFixed(1) + 'K';
-            }
-            return num;
-        }
+    <a href="https://hk786811-wq.github.io/dashboard/about.html" class="sidebar-link" target="_blank">
+      <i data-feather="user"></i> About Me
+    </a>
+  </div>
 
-        // Fetch Logic
-        async function fetchVideo() {
-            const url = document.getElementById('urlInput').value;
-            const loader = document.getElementById('loader');
-            const resultArea = document.getElementById('resultArea');
-            
-            if(!url) {
-                alert("Please enter a TikTok URL!");
-                return;
-            }
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
-            loader.style.display = 'block';
-            resultArea.style.display = 'none';
+  <div class="container">
+    <h1>HAMZI-SITE</h1>
+    <p class="subtitle">Welcome to our site!</p>
+    
+    <div class="links-container">
+      
+      <a href="paksim.html" class="link-button">
+        <i data-feather="database"></i>
+        <span>Pak Sim Details</span>
+      </a>
+      
+      <a href="smsbomber.html" class="link-button">
+        <i data-feather="send"></i>
+        <span>SMS Tool</span>
+      </a>
 
-            try {
-                // Using tikwm.com API
-                const response = await fetch(`https://www.tikwm.com/api/?url=${url}`);
-                const data = await response.json();
+      <a href="RdpMethod.html" class="link-button">
+        <i data-feather="monitor"></i>
+        <span>Free Window Rdp</span>
+      </a>
+      
+      <a href="TvChannels.html" class="link-button">
+        <i data-feather="tv"></i>
+        <span>Jazz Tv</span>
+      </a>
 
-                if(data.code === 0) {
-                    const vidData = data.data;
+      <a href="tiktokmenu.html" class="link-button">
+        <div class="badge-new">NEW</div>
+        <i data-feather="music"></i>
+        <span>TikTok Downloader</span>
+      </a>
+      
+      <a href="spotify.html" class="link-button">
+        <div class="badge-new">NEW</div>
+        <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 14.5c2.5-1 6.5-1 9 0"></path>
+          <path d="M7 11.5c3-1.5 8-1.5 11 0"></path>
+          <path d="M6.5 8.5c3.5-2 9-2 12.5 0"></path>
+        </svg>
+        <span>Spotify Downloader</span>
+      </a>
+      
+      <a href="hadith.html" class="link-button">
+        <i data-feather="book-open"></i>
+        <span>Hadith</span>
+      </a>
 
-                    // Update Images
-                    document.getElementById('thumb').src = vidData.cover;
-                    document.getElementById('avatar').src = vidData.author.avatar;
+      <a href="vehicledetails.html" class="link-button">
+        <i data-feather="search"></i>
+        <span>Vehicle Details</span>
+      </a>
+      <a href="image.html" class="link-button">
+        <i data-feather="camera"></i>
+        <span>Ai Image Genrate</span>
+      </a>
+      <a href="apk.html" class="link-button">
+        <i data-feather="download"></i>
+        <span>Apk Download</span>
+      </a>
 
-                    // Update Text Info
-                    document.getElementById('authorName').innerText = vidData.author.nickname;
-                    document.getElementById('uniqueId').innerText = vidData.author.unique_id;
-                    document.getElementById('videoDesc').innerText = vidData.title || "No description";
-                    
-                    // Update Stats
-                    document.getElementById('viewCount').innerText = formatNumber(vidData.play_count);
-                    document.getElementById('region').innerText = vidData.region;
+    </div>
+  </div>
 
-                    // Set Links
-                    document.getElementById('dlNoWm').href = vidData.play; 
-                    document.getElementById('dlMusic').href = vidData.music; 
+  <script>
+    // 1. Initialize Feather Icons
+    feather.replace();
 
-                    loader.style.display = 'none';
-                    resultArea.style.display = 'block';
-                    feather.replace(); // Refresh icons
-                } else {
-                    alert("Video not found or Error! Maybe the link is private.");
-                    loader.style.display = 'none';
-                }
-            } catch (error) {
-                console.error(error);
-                alert("Something went wrong. Please check your internet connection.");
-                loader.style.display = 'none';
-            }
-        }
-    </script>
+    // 2. Sidebar Toggle Logic
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      
+      sidebar.classList.toggle('active');
+      overlay.classList.toggle('active');
+    }
+
+    // 3. Ripple Effect Logic
+    document.addEventListener('DOMContentLoaded', (event) => {
+      const buttons = document.querySelectorAll('.link-button');
+
+      buttons.forEach(button => {
+        button.addEventListener('click', function (e) {
+          const rect = button.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const ripple = document.createElement('span');
+          ripple.classList.add('ripple');
+          
+          const size = Math.max(rect.width, rect.height);
+          ripple.style.width = ripple.style.height = `${size}px`;
+          
+          ripple.style.left = `${x - size / 2}px`;
+          ripple.style.top = `${y - size / 2}px`;
+
+          this.appendChild(ripple);
+
+          setTimeout(() => {
+            ripple.remove();
+          }, 600); 
+        });
+      });
+    });
+  </script>
 
 
 </body></html>
